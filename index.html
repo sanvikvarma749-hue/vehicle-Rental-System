@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="DriveMate makes finding and booking your next rental vehicle simple.">
+  <title>DriveMate | Find your next ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="DriveMate home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>drive<span class="brand-accent">mate</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#fleet">Explore fleet</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="text-button" id="myBookingsButton" type="button">My bookings</button>
+      <span class="user-greeting" id="userGreeting" hidden></span>
+      <button class="button button-outline" id="authOpenButton" type="button">Sign in</button>
+      <button class="button button-dark" id="logoutButton" type="button" hidden>Log out</button>
+    </div>
+
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-background" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE ROAD IS YOURS</div>
+          <h1>Find a ride.<br><span>Make a memory.</span></h1>
+          <p>From quick city trips to open-road weekends, choose a vehicle that fits the way you travel.</p>
+          <a class="button button-lime" href="#fleet">Explore vehicles <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="hero-note-icon" aria-hidden="true">✦</span>
+          <div><strong>Your trip, your choice.</strong><small>Browse, save and book in one place.</small></div>
+        </div>
+      </div>
+      <div class="hero-bottom-label"><span>01</span> / FIND YOUR DRIVE</div>
+    </section>
+
+    <section class="search-panel-wrap" aria-label="Find a vehicle">
+      <form class="search-panel" id="vehicleSearchForm">
+        <label class="search-field search-field-wide" for="vehicleSearch">
+          <span class="field-icon" aria-hidden="true">⌕</span>
+          <span class="field-copy"><span class="field-label">What are you looking for?</span><input id="vehicleSearch" type="search" placeholder="Try 'Honda', 'SUV' or 'bike'"></span>
+        </label>
+        <label class="search-field" for="vehicleCategory">
+          <span class="field-icon" aria-hidden="true">▦</span>
+          <span class="field-copy"><span class="field-label">Vehicle category</span>
+            <select id="vehicleCategory">
+              <option value="all">All vehicles</option>
+              <option value="car">Cars</option>
+              <option value="suv">SUVs</option>
+              <option value="bike">Bikes</option>
+            </select>
+          </span>
+        </label>
+        <button class="button button-dark search-submit" type="submit">Find a ride <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="section category-section" aria-labelledby="categoryHeading">
+      <div class="section-topline"><span class="section-kicker">START WITH A STYLE</span><span class="section-index">01 — 03</span></div>
+      <div class="section-heading-row">
+        <div><h2 id="categoryHeading">Choose your <em>kind of ride.</em></h2><p>Pick a category to see vehicles that match your plans.</p></div>
+        <button class="subtle-link" id="showAllVehicles" type="button">View all vehicles <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="category-grid">
+        <button class="category-card category-compact" type="button" data-category="car">
+          <span class="category-number">01</span><span class="category-symbol" aria-hidden="true">🚘</span><span class="category-title">City cars</span><span class="category-caption">Easy days around town</span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card category-suv" type="button" data-category="suv">
+          <span class="category-number">02</span><span class="category-symbol" aria-hidden="true">🚙</span><span class="category-title">SUVs</span><span class="category-caption">Room for the whole crew</span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card category-bike" type="button" data-category="bike">
+          <span class="category-number">03</span><span class="category-symbol" aria-hidden="true">🏍️</span><span class="category-title">Two-wheelers</span><span class="category-caption">Take the scenic route</span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section fleet-section" id="fleet" aria-labelledby="fleetHeading">
+      <div class="section-topline"><span class="section-kicker">THE DRIVEMATE COLLECTION</span><span class="section-index">02 — 03</span></div>
+      <div class="section-heading-row fleet-heading-row">
+        <div><h2 id="fleetHeading">A good ride is <em>waiting.</em></h2><p>Explore the fleet and save the ones you like.</p></div>
+        <span class="result-count" id="vehicleCount" aria-live="polite">0 vehicles</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter vehicles">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All rides</button>
+        <button class="filter-chip" type="button" data-filter="car" aria-pressed="false">Cars</button>
+        <button class="filter-chip" type="button" data-filter="suv" aria-pressed="false">SUVs</button>
+        <button class="filter-chip" type="button" data-filter="bike" aria-pressed="false">Bikes</button>
+      </div>
+      <div class="vehicle-grid" id="vehicleGrid"></div>
+      <div class="empty-state" id="vehicleEmptyState" hidden>
+        <span aria-hidden="true">⌕</span><h3>No rides found</h3><p>Try another search or choose a different category.</p>
+        <button class="button button-outline" id="clearFiltersButton" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="saved-section" id="savedRides" aria-labelledby="savedHeading">
+      <div class="saved-inner">
+        <div class="saved-intro">
+          <div class="section-topline"><span class="section-kicker">KEEP THE GOOD ONES CLOSE</span><span class="section-index">03 — 03</span></div>
+          <div class="saved-title-row"><div><h2 id="savedHeading">Your saved <em>rides.</em></h2><p>Shortlist the vehicles you want to come back to.</p></div><span class="saved-count" id="savedCount">0 saved</span></div>
+        </div>
+        <div class="saved-grid" id="savedGrid"></div>
+        <div class="saved-empty" id="savedEmptyState">
+          <span class="saved-heart" aria-hidden="true">♡</span>
+          <div><strong>Your shortlist starts here.</strong><p>Sign in and tap the heart on a vehicle to save it for later.</p></div>
+          <button class="button button-light" id="savedSignInButton" type="button">Sign in to save rides</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="how-it-works" aria-labelledby="processHeading">
+      <div class="section-topline"><span class="section-kicker">NO COMPLICATED PLANS</span><span class="section-index">A SIMPLE JOURNEY</span></div>
+      <div class="process-heading"><h2 id="processHeading">Three steps.<br><em>Then you're off.</em></h2><p>Everything you need to plan a rental is together in one straightforward experience.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">⌕</div><h3>Find your fit</h3><p>Browse the fleet, compare daily rates and find a vehicle that suits your trip.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">♡</div><h3>Save or book</h3><p>Keep favourites in your shortlist or choose a vehicle and enter your rental dates.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">↗</div><h3>Keep track</h3><p>Review your booking details and manage your demo bookings from your account.</p></article>
+      </div>
+    </section>
+
+    <section class="bookings-section section" id="bookingsSection" hidden aria-labelledby="bookingsHeading">
+      <div class="section-topline"><span class="section-kicker">YOUR DRIVE HISTORY</span><span class="section-index">ACCOUNT</span></div>
+      <div class="section-heading-row"><div><h2 id="bookingsHeading">Your <em>bookings.</em></h2><p>Bookings saved to the account signed in on this browser.</p></div><button class="subtle-link" id="closeBookingsButton" type="button">Close <span aria-hidden="true">×</span></button></div>
+      <div class="booking-list" id="bookingList"></div>
+      <div class="empty-state" id="bookingEmptyState" hidden><span aria-hidden="true">▤</span><h3>No bookings yet</h3><p>When you confirm a rental, the details will show up here.</p><a class="button button-outline" href="#fleet">Explore the fleet</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>drive<span class="brand-accent">mate</span></span></a>
+    <p>Good journeys start with the right ride.</p>
+    <span class="footer-note">© 2026 DriveMate · Student project demo</span>
+  </footer>
+
+  <!-- Account dialog -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <section class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="dialog-close" type="button" data-close-modal="authModal" aria-label="Close dialog">×</button>
+      <div class="dialog-brand">DRIVEMATE <span>ACCOUNT</span></div>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p class="dialog-description" id="authDescription">Sign in to keep your saved rides and bookings together.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="auth-tab is-active" id="loginTab" type="button" role="tab" aria-selected="true" data-auth-view="login">Sign in</button>
+        <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" data-auth-view="register">Create account</button>
+      </div>
+      <form id="loginForm" class="dialog-form">
+        <label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="button button-dark dialog-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <form id="registerForm" class="dialog-form" hidden>
+        <label for="registerName">Your name</label><input id="registerName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Full name" required>
+        <label for="registerEmail">Email address</label><input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="registerPassword">Create a password</label><input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+        <button class="button button-dark dialog-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="dialog-footnote">Demo account data is stored in this browser only. Do not use a password you use elsewhere.</p>
+    </section>
+  </div>
+
+  <!-- Booking dialog -->
+  <div class="modal" id="bookingModal" hidden>
+    <div class="modal-backdrop" data-close-modal="bookingModal"></div>
+    <section class="dialog booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="dialog-close" type="button" data-close-modal="bookingModal" aria-label="Close dialog">×</button>
+      <div class="dialog-brand">YOUR NEXT JOURNEY</div>
+      <h2 id="bookingTitle">Book this ride.</h2>
+      <p class="dialog-description" id="bookingVehicleName"></p>
+      <form id="bookingForm" class="dialog-form">
+        <div class="date-fields">
+          <div><label for="pickupDate">Pickup date</label><input id="pickupDate" type="date" required></div>
+          <div><label for="returnDate">Return date</label><input id="returnDate" type="date" required></div>
+        </div>
+        <div class="price-summary"><span><span id="rentalDays">1 day</span> × <span id="dailyRate">₹0</span> / day</span><strong id="estimatedTotal">₹0</strong></div>
+        <p class="form-message" id="bookingFormMessage" role="status"></p>
+        <button class="button button-dark dialog-submit" type="submit">Confirm demo booking <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="dialog-footnote">This demo records a booking request only. It does not process payments or reserve a real vehicle.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
