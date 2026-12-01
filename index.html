@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveMate | Vehicle Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Drive<span>Mate.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#vehicles">Vehicles</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="booking-link" id="myBookings">
+            My Bookings
+        </button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">YOUR JOURNEY STARTS HERE</p>
+            <h1>Find the right ride for your next journey.</h1>
+            <p>
+                Comfortable rides, simple booking and affordable prices.
+                Choose your vehicle and enjoy the road.
+            </p>
+            <a href="#vehicles" class="main-btn">Explore Vehicles</a>
+        </div>
+    </section>
+
+    <section class="search-area">
+        <div class="search-box">
+            <div>
+                <label for="searchInput">Search vehicle</label>
+                <input type="text" id="searchInput"
+                    placeholder="Search by vehicle name...">
+            </div>
+
+            <div>
+                <label for="categoryFilter">Vehicle type</label>
+                <select id="categoryFilter">
+                    <option value="all">All Vehicles</option>
+                    <option value="car">Cars</option>
+                    <option value="suv">SUVs</option>
+                    <option value="bike">Bikes</option>
+                </select>
+            </div>
+
+            <button id="searchBtn" class="main-btn">Search</button>
+        </div>
+    </section>
+
+    <main>
+        <section class="vehicles-section" id="vehicles">
+            <div class="section-heading">
+                <div>
+                    <p class="tagline">PICK YOUR RIDE</p>
+                    <h2>Vehicles available for rent</h2>
+                </div>
+                <span id="vehicleCount"></span>
+            </div>
+
+            <div class="vehicle-grid" id="vehicleList">
+                <!-- Vehicles are displayed using JavaScript -->
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="tagline">WHY DRIVEMATE?</p>
+            <h2>Renting a vehicle made simple.</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>01. Easy Booking</h3>
+                    <p>Choose your vehicle and book it in just a few steps.</p>
+                </div>
+                <div class="feature">
+                    <h3>02. Clear Pricing</h3>
+                    <p>See the rental price before confirming your booking.</p>
+                </div>
+                <div class="feature">
+                    <h3>03. More Choices</h3>
+                    <p>Find a vehicle that fits your travel plans.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bookings-section" id="bookingsSection" hidden>
+            <div class="section-heading">
+                <h2>My Bookings</h2>
+                <button class="close-btn" id="closeBookings">Close</button>
+            </div>
+            <div id="bookingList"></div>
+        </section>
+    </main>
+
+    <!-- Booking popup -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+
+            <p class="tagline">RESERVE YOUR RIDE</p>
+            <h2 id="selectedVehicle">Book a vehicle</h2>
+
+            <form id="bookingForm">
+                <input type="hidden" id="vehicleId">
+
+                <label for="customerName">Your name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+
+                <label for="customerEmail">Email address</label>
+                <input type="email" id="customerEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="pickupDate">Pickup date</label>
+                <input type="date" id="pickupDate" required>
+
+                <label for="returnDate">Return date</label>
+                <input type="date" id="returnDate" required>
+
+                <div class="price-preview">
+                    <span>Estimated total</span>
+                    <strong id="totalPrice">₹0</strong>
+                </div>
+
+                <button type="submit" class="main-btn full-btn">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <a href="#" class="logo">Drive<span>Mate.</span></a>
+        <p>Making every journey a little easier.</p>
+        <p>&copy; 2026 DriveMate. Student project demo.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
